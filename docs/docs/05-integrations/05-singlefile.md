@@ -30,6 +30,26 @@ To use these modes, append `?ifexists=MODE` to your upload URL, replacing `MODE`
 For example:  
 `https://YOUR_SERVER_ADDRESS/api/v1/bookmarks/singlefile?ifexists=overwrite`
 
+## Using Filename as Bookmark Title
+
+By default, Karakeep extracts the title from the webpage content. To use the uploaded filename instead, add the `useFilenameAsTitle` query parameter.
+
+To enable this, append `?useFilenameAsTitle=true` to your upload URL. Karakeep automatically strips directory paths and file extensions from the filename.
+
+For example:
+`https://YOUR_SERVER_ADDRESS/api/v1/bookmarks/singlefile?useFilenameAsTitle=true`
+
+Combine with the `ifexists` parameter:
+`https://YOUR_SERVER_ADDRESS/api/v1/bookmarks/singlefile?ifexists=skip&useFilenameAsTitle=true`
+
+### Filename Processing
+
+Karakeep removes directory paths and file extensions before using the filename as the bookmark title:
+
+- `path/to/example.html` → `example`
+- `folder\document.pdf` → `document`
+- `my.report.2024.html` → `my.report.2024`
+
 
 ## Recommended settings
 

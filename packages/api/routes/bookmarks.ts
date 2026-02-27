@@ -122,6 +122,10 @@ const app = new Hono()
           ])
           .optional()
           .default("skip"),
+        useFilenameAsTitle: z
+          .string()
+          .optional()
+          .transform((val) => val === "true" || val === "1"),
       }),
     ),
     zValidator(
@@ -142,6 +146,9 @@ const app = new Hono()
         url: form.url,
         precrawledArchiveId: up.assetId,
         source: "singlefile",
+        title: c.req.valid("query").useFilenameAsTitle
+          ? form.file.name.split(/[\\/]/).pop()?.replace(/\.[^/.]+$/, "")
+          : undefined,
       });
       if (bookmark.alreadyExists) {
         const ifexists = c.req.valid("query").ifexists;
